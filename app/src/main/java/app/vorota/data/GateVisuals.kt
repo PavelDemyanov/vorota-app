@@ -32,23 +32,29 @@ enum class GateKind(val key: String, val label: String, val short: String, val i
 object GateVisuals {
     /**
      * Тип ворот: выбранный в настройках, иначе по имени и иконке из PalGate. В PalGate нет иконки паркинга —
-     * въезды в паркинг там помечают гаражом, поэтому слово «паркинг» в имени важнее иконки.
+     * въезды в паркинг там помечают гаражом, поэтому слово «паркинг» в имени важнее иконки; «шлагбаум» — тоже.
+     * Без иконки (и с незнакомой) — шлагбаум, как в самом PalGate.
      */
     fun kind(gate: PalGate): GateKind {
         GateKind.byKey(gate.kind)?.let { return it }
         val name = gate.palName.lowercase()
         if ("паркинг" in name || "parking" in name) return GateKind.PARKING
+        if ("шлагбаум" in name || "шлагбаум" in gate.name.lowercase()) return GateKind.BARRIER
         return when (gate.icon.lowercase()) {
-            "barrier", "bollard", "key" -> GateKind.BARRIER
+            "gate", "security_gate" -> GateKind.GATE
             "garage" -> GateKind.GARAGE
             "park", "lpr" -> GateKind.PARKING
             "door", "door_alt", "doorknob", "intercom" -> GateKind.DOOR
             "home" -> GateKind.HOME
-            else -> GateKind.GATE
+            else -> GateKind.BARRIER // barrier, bollard, key, remote_control, wibee
         }
     }
 
     fun icon(gate: PalGate): Int = kind(gate).icon
+
+    /** Значок кнопки: её ворота, а пока их нет — слева шлагбаум, справа распашные. */
+    fun icon(slot: Int, gate: PalGate?): Int =
+        gate?.let { icon(it) } ?: if (slot == 0) R.drawable.ic_gate_barrier else R.drawable.ic_gate_swing
 
     private fun preferred(gate: PalGate): Accent = kind(gate).accent
 

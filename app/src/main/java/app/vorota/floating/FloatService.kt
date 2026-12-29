@@ -159,7 +159,7 @@ class FloatService : Service() {
             if (gate == null && linked) return@List null
             FloatBlockView.Item(
                 title = gate?.name ?: "Ворота ${slot + 1}",
-                icon = gate?.let { GateVisuals.icon(it) } ?: R.drawable.ic_gate_swing,
+                icon = GateVisuals.icon(slot, gate),
                 state = GateSlots.state(slot, gate),
             )
         }

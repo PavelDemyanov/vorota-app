@@ -299,10 +299,10 @@ private fun WidgetPreview(vm: MainViewModel, compact: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        slots.forEach { g ->
+        slots.forEachIndexed { slot, g ->
             val accent = g?.let { vm.accentOf(it) } ?: app.vorota.data.Accent.VIOLET
             val brush = Brush.linearGradient(listOf(Color(accent.start), Color(accent.end)))
-            val icon = g?.let { GateVisuals.icon(it) } ?: R.drawable.ic_gate_swing
+            val icon = GateVisuals.icon(slot, g)
             if (compact) {
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     Box(Modifier.size(38.dp).clip(CircleShape).background(brush), contentAlignment = Alignment.Center) {

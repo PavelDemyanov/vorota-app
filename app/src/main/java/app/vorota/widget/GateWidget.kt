@@ -134,7 +134,7 @@ open class GateWidget : AppWidgetProvider() {
                     when (state?.kind) {
                         Kind.OK -> R.drawable.ic_check
                         Kind.ERROR -> R.drawable.ic_warning
-                        else -> gate?.let { GateVisuals.icon(it) } ?: R.drawable.ic_gate_swing
+                        else -> GateVisuals.icon(slot, gate)
                     },
                 )
                 val busy = state?.kind == Kind.BUSY
