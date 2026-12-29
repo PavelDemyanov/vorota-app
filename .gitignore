@@ -1,0 +1,19 @@
+/build/
+/app/build/
+/.gradle/
+/.kotlin/
+local.properties
+*.apk
+
+# Личное: номера своих устройств, адреса серверов, доступ к боксу
+CLAUDE.local.md
+
+.DS_Store
+.idea/
+.claude/
+
+# Ключ подписи — локальный, наружу не публиковать
+/keystore/
+
+# личная сборка SM Dash (внутри — проприетарные APK Screenmate)
+screenmate-panel/build/

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Компактный виджет 2×1: только два круга со значками, без подписей -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="4dp">
+
+    <FrameLayout
+        android:id="@+id/btn0"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:contentDescription="Ворота 1">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/circle0"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:background="@drawable/widget_circle_red">
+
+            <ImageView
+                android:id="@+id/icon0"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_gate_barrier" />
+
+            <ProgressBar
+                android:id="@+id/progress0"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="#FFFFFFFF"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- без подписей, кроме одной: «Ошибка» — чтобы было видно, что нажатие не прошло и можно ещё раз -->
+        <TextView
+            android:id="@+id/label0"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Ошибка"
+            android:textColor="#FFFF8A8A"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/btn1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:contentDescription="Ворота 2">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/circle1"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:background="@drawable/widget_circle_blue">
+
+            <ImageView
+                android:id="@+id/icon1"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_gate_parking" />
+
+            <ProgressBar
+                android:id="@+id/progress1"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="#FFFFFFFF"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- без подписей, кроме одной: «Ошибка» — чтобы было видно, что нажатие не прошло и можно ещё раз -->
+        <TextView
+            android:id="@+id/label1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Ошибка"
+            android:textColor="#FFFF8A8A"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

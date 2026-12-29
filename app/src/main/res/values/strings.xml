@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ворота</string>
+    <string name="widget_name">Ворота — две кнопки</string>
+    <string name="widget_description">Двое ворот — две кнопки, открытие одним нажатием</string>
+    <string name="widget_compact_name">Ворота — компактный</string>
+    <string name="widget_compact_description">Две круглые кнопки без подписей, 2×1</string>
+    <string name="float_channel">Кнопки поверх окон</string>
+    <string name="float_notification">Кнопки ворот поверх окон</string>
+    <string name="float_need_permission">«Воротам» нужно разрешение «Поверх других приложений»</string>
+</resources>
